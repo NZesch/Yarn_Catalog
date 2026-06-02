@@ -1,0 +1,17 @@
+name: yarn-website
+services:
+  db:
+    image: postgres:16
+    container_name: yarn-db
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: yarn_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - yarn-data:/var/lib/postgresql/data
+
+volumes:
+  yarn-data:

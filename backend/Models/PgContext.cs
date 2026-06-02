@@ -1,0 +1,19 @@
+using Microsoft.EntityFrameworkCore;
+
+namespace backend.Models;
+
+public class PgContext : DbContext
+{
+    public PgContext(DbContextOptions<PgContext> options)
+        : base(options)
+    { }
+
+    public DbSet<Yarn> Yarns { get; set; } = null!;
+
+    protected override void OnModelCreating(ModelBuilder builder)
+    {        
+        builder.Entity<Yarn>()
+            .HasIndex(y => y.Color)
+            .IsUnique();
+    }
+}
