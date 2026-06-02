@@ -30,7 +30,10 @@ public class YarnController : ControllerBase
         {
             Id = Guid.NewGuid(),
             Color = yarnCreateDto.Color,
-            Amount = yarnCreateDto.Amount
+            Yards = yarnCreateDto.Yards,
+            Brand = yarnCreateDto.Brand,
+            Weight = yarnCreateDto.Weight,
+            YarnType = yarnCreateDto.YarnType
         };
 
         await _db.Yarns.AddAsync(yarn);
@@ -40,7 +43,10 @@ public class YarnController : ControllerBase
         {
             Id = yarn.Id,
             Color = yarn.Color,
-            Amount = yarn.Amount
+            Yards = yarn.Yards,
+            Brand = yarn.Brand,
+            Weight = yarn.Weight,
+            YarnType = yarn.YarnType
         };
 
         return yarnReadDto;
@@ -59,7 +65,10 @@ public class YarnController : ControllerBase
         {
             Id = yarn.Id,
             Color = yarn.Color,
-            Amount = yarn.Amount
+            Yards = yarn.Yards,
+            Brand = yarn.Brand,
+            Weight = yarn.Weight,
+            YarnType = yarn.YarnType
         };
 
         return yarnReadDto;
@@ -73,7 +82,10 @@ public class YarnController : ControllerBase
             {
                 Id = y.Id,
                 Color = y.Color,
-                Amount = y.Amount
+                Yards = y.Yards,
+                Brand = y.Brand,
+                Weight = y.Weight,
+                YarnType = y.YarnType
             })
             .ToListAsync();
 
@@ -91,7 +103,11 @@ public class YarnController : ControllerBase
 
         // update the user
         yarn.Color = yarnUpdateDto.Color;
-        yarn.Amount = yarnUpdateDto.Amount;
+        yarn.Color = yarnUpdateDto.Color;
+        yarn.Yards = yarnUpdateDto.Yards;
+        yarn.Brand = yarnUpdateDto.Brand;
+        yarn.Weight = yarnUpdateDto.Weight;
+        yarn.YarnType = yarnUpdateDto.YarnType;
 
         await _db.SaveChangesAsync();
 
@@ -99,7 +115,10 @@ public class YarnController : ControllerBase
         {
             Id = yarn.Id,
             Color = yarn.Color,
-            Amount = yarn.Amount
+            Yards = yarn.Yards,
+            Brand = yarn.Brand,
+            Weight = yarn.Weight,
+            YarnType = yarn.YarnType
         };
 
         return yarnReadDto;
