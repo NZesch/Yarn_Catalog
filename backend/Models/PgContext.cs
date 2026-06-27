@@ -10,7 +10,7 @@ public class PgContext : DbContext
 
     public DbSet<Yarn> Yarns { get; set; } = null!;
     public DbSet<User> Users { get; set; } = null!;
-    public DbSet<UsersYarn> UsersYarn { get; set; } = null!;
+    public DbSet<UsersYarn> UsersYarns { get; set; } = null!;
 
     protected override void OnModelCreating(ModelBuilder builder)
     { }
