@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace backend.Migrations
 {
     /// <inheritdoc />
-    public partial class useryarns : Migration
+    public partial class InitialCreate : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -24,25 +24,41 @@ namespace backend.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "UsersYarn",
+                name: "Yarns",
+                columns: table => new
+                {
+                    Id = table.Column<Guid>(type: "uuid", nullable: false),
+                    Brand = table.Column<string>(type: "text", nullable: false),
+                    YarnType = table.Column<string>(type: "text", nullable: false),
+                    Weight = table.Column<int>(type: "integer", nullable: false),
+                    Yards = table.Column<int>(type: "integer", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Yarns", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "UsersYarns",
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "uuid", nullable: false),
                     YarnId = table.Column<Guid>(type: "uuid", nullable: false),
+                    UserId = table.Column<Guid>(type: "uuid", nullable: false),
                     Color = table.Column<string>(type: "text", nullable: false),
-                    NumSkein = table.Column<int>(type: "integer", nullable: false),
-                    UserId = table.Column<Guid>(type: "uuid", nullable: true)
+                    NumSkein = table.Column<int>(type: "integer", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_UsersYarn", x => x.Id);
+                    table.PrimaryKey("PK_UsersYarns", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_UsersYarn_Users_UserId",
+                        name: "FK_UsersYarns_Users_UserId",
                         column: x => x.UserId,
                         principalTable: "Users",
-                        principalColumn: "Id");
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_UsersYarn_Yarns_YarnId",
+                        name: "FK_UsersYarns_Yarns_YarnId",
                         column: x => x.YarnId,
                         principalTable: "Yarns",
                         principalColumn: "Id",
@@ -50,13 +66,13 @@ namespace backend.Migrations
                 });
 
             migrationBuilder.CreateIndex(
-                name: "IX_UsersYarn_UserId",
-                table: "UsersYarn",
+                name: "IX_UsersYarns_UserId",
+                table: "UsersYarns",
                 column: "UserId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_UsersYarn_YarnId",
-                table: "UsersYarn",
+                name: "IX_UsersYarns_YarnId",
+                table: "UsersYarns",
                 column: "YarnId");
         }
 
@@ -64,10 +80,13 @@ namespace backend.Migrations
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
-                name: "UsersYarn");
+                name: "UsersYarns");
 
             migrationBuilder.DropTable(
                 name: "Users");
+
+            migrationBuilder.DropTable(
+                name: "Yarns");
         }
     }
 }

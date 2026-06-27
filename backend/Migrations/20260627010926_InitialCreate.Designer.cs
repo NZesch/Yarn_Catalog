@@ -12,8 +12,8 @@ using backend.Models;
 namespace backend.Migrations
 {
     [DbContext(typeof(PgContext))]
-    [Migration("20260626235426_user-yarns")]
-    partial class useryarns
+    [Migration("20260627010926_InitialCreate")]
+    partial class InitialCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -53,7 +53,7 @@ namespace backend.Migrations
                     b.Property<int>("NumSkein")
                         .HasColumnType("integer");
 
-                    b.Property<Guid?>("UserId")
+                    b.Property<Guid>("UserId")
                         .HasColumnType("uuid");
 
                     b.Property<Guid>("YarnId")
@@ -65,7 +65,7 @@ namespace backend.Migrations
 
                     b.HasIndex("YarnId");
 
-                    b.ToTable("UsersYarn");
+                    b.ToTable("UsersYarns");
                 });
 
             modelBuilder.Entity("backend.Models.Yarn", b =>
@@ -95,15 +95,19 @@ namespace backend.Migrations
 
             modelBuilder.Entity("backend.Models.UsersYarn", b =>
                 {
-                    b.HasOne("backend.Models.User", null)
+                    b.HasOne("backend.Models.User", "User")
                         .WithMany("UsersYarns")
-                        .HasForeignKey("UserId");
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.HasOne("backend.Models.Yarn", "Yarn")
                         .WithMany()
                         .HasForeignKey("YarnId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("User");
 
                     b.Navigation("Yarn");
                 });
