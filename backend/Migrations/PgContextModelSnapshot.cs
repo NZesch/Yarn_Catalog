@@ -22,6 +22,49 @@ namespace backend.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("backend.Models.User", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Users");
+                });
+
+            modelBuilder.Entity("backend.Models.UsersYarn", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Color")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("NumSkein")
+                        .HasColumnType("integer");
+
+                    b.Property<Guid?>("UserId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("YarnId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.HasIndex("YarnId");
+
+                    b.ToTable("UsersYarn");
+                });
+
             modelBuilder.Entity("backend.Models.Yarn", b =>
                 {
                     b.Property<Guid>("Id")
@@ -29,10 +72,6 @@ namespace backend.Migrations
                         .HasColumnType("uuid");
 
                     b.Property<string>("Brand")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<string>("Color")
                         .IsRequired()
                         .HasColumnType("text");
 
@@ -48,10 +87,27 @@ namespace backend.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("Color")
-                        .IsUnique();
-
                     b.ToTable("Yarns");
+                });
+
+            modelBuilder.Entity("backend.Models.UsersYarn", b =>
+                {
+                    b.HasOne("backend.Models.User", null)
+                        .WithMany("UsersYarns")
+                        .HasForeignKey("UserId");
+
+                    b.HasOne("backend.Models.Yarn", "Yarn")
+                        .WithMany()
+                        .HasForeignKey("YarnId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Yarn");
+                });
+
+            modelBuilder.Entity("backend.Models.User", b =>
+                {
+                    b.Navigation("UsersYarns");
                 });
 #pragma warning restore 612, 618
         }

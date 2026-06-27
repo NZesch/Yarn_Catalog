@@ -19,17 +19,10 @@ public class YarnController : ControllerBase
 
     [HttpPost()]
     public async Task<ActionResult<YarnReadDto>> AddYarn(YarnCreateDto yarnCreateDto)
-    {
-        Yarn? existing_yarn = await _db.Yarns.Where(y => y.Color == yarnCreateDto.Color).FirstOrDefaultAsync();
-        if (existing_yarn != null)
-        {
-            return Conflict();
-        }
-        
+    {   
         Yarn yarn = new Yarn
         {
             Id = Guid.NewGuid(),
-            Color = yarnCreateDto.Color,
             Yards = yarnCreateDto.Yards,
             Brand = yarnCreateDto.Brand,
             Weight = yarnCreateDto.Weight,
@@ -42,7 +35,6 @@ public class YarnController : ControllerBase
         var yarnReadDto = new YarnReadDto
         {
             Id = yarn.Id,
-            Color = yarn.Color,
             Yards = yarn.Yards,
             Brand = yarn.Brand,
             Weight = yarn.Weight,
@@ -64,7 +56,6 @@ public class YarnController : ControllerBase
         var yarnReadDto = new YarnReadDto
         {
             Id = yarn.Id,
-            Color = yarn.Color,
             Yards = yarn.Yards,
             Brand = yarn.Brand,
             Weight = yarn.Weight,
@@ -81,7 +72,6 @@ public class YarnController : ControllerBase
             .Select(y => new YarnReadDto
             {
                 Id = y.Id,
-                Color = y.Color,
                 Yards = y.Yards,
                 Brand = y.Brand,
                 Weight = y.Weight,
@@ -102,8 +92,6 @@ public class YarnController : ControllerBase
         }
 
         // update the user
-        yarn.Color = yarnUpdateDto.Color;
-        yarn.Color = yarnUpdateDto.Color;
         yarn.Yards = yarnUpdateDto.Yards;
         yarn.Brand = yarnUpdateDto.Brand;
         yarn.Weight = yarnUpdateDto.Weight;
@@ -114,7 +102,6 @@ public class YarnController : ControllerBase
         var yarnReadDto = new YarnReadDto
         {
             Id = yarn.Id,
-            Color = yarn.Color,
             Yards = yarn.Yards,
             Brand = yarn.Brand,
             Weight = yarn.Weight,
